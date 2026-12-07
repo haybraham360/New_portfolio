@@ -172,6 +172,18 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "heartwood-eddy",
+    name: "Heartwood Eddy",
+    url: "https://heartwoodeddy.com/",
+    domain: "heartwoodeddy.com",
+    status: "live",
+    role: "Built the website",
+    period: "2026",
+    summary:
+      "Website for a Pennsylvania trauma-informed consulting and training practice that helps schools, healthcare teams and mission-driven organisations lead well, reduce conflict and keep their staff — with services, approach, speaking and a simple three-step way to get started.",
+    tech: ["wordpress"],
+  },
+  {
     slug: "intensive-care-counseling",
     name: "Intensive Care Counseling",
     url: "https://intensivecarecounseling.com/",
