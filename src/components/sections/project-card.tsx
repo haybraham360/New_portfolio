@@ -36,10 +36,13 @@ export function ProjectCard({
   project,
   index = 0,
   featured = false,
+  compact = false,
 }: {
   project: Project;
   index?: number;
   featured?: boolean;
+  /** Narrow grid: the status sits under the name instead of beside it. */
+  compact?: boolean;
 }) {
   const { name, url, repo, download, domain, status, statusNote, role, period, summary, tech, details, note } = project;
 
@@ -63,12 +66,17 @@ export function ProjectCard({
           {initials(name)}
         </span>
         <div className="min-w-0 flex-1">
-          <h3 id={`${project.slug}-title`} className="scroll-mt-32 font-display text-2xl leading-tight text-fg">
+          <h4 id={`${project.slug}-title`} className="scroll-mt-32 font-display text-2xl leading-tight text-fg">
             {name}
-          </h3>
+          </h4>
           <p className="mt-0.5 font-mono text-mono-xs font-normal text-fg-subtle">{domain}</p>
+          {compact && (
+            <div className="mt-2">
+              <StatusPill status={status} note={statusNote} />
+            </div>
+          )}
         </div>
-        <StatusPill status={status} note={statusNote} />
+        {!compact && <StatusPill status={status} note={statusNote} />}
       </div>
 
       <div className={cn("mt-5 flex-1", featured && "md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-10")}>
@@ -120,7 +128,7 @@ export function ProjectCard({
             <div className="space-y-4 pt-2 pb-1">
               {details.map((block) => (
                 <div key={block.heading}>
-                  <h4 className="text-label font-bold text-fg uppercase">{block.heading}</h4>
+                  <h5 className="text-label font-bold text-fg uppercase">{block.heading}</h5>
                   <ul className="mt-2 space-y-1.5 text-[0.9375rem] leading-relaxed text-fg-muted">
                     {block.items.map((item) => (
                       <li key={item} className="flex gap-2.5">

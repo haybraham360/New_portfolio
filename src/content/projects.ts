@@ -2,9 +2,18 @@ import type { TechId } from "@/lib/tech";
 
 export type ProjectStatus = "in-progress" | "early-access" | "live";
 
+export type ProjectCategory = "product" | "app" | "website";
+
+export const projectCategories: { id: ProjectCategory; label: string; intro: string }[] = [
+  { id: "product", label: "AI products & tools", intro: "My own AI and developer products." },
+  { id: "app", label: "Mobile apps", intro: "Apps for iPhone and Android you can try yourself." },
+  { id: "website", label: "Websites for businesses", intro: "Client sites I've built for businesses in the US and Lithuania." },
+];
+
 export type Project = {
   slug: string;
   name: string;
+  category: ProjectCategory;
   /** Live site, when there is one. */
   url?: string;
   /** Public source repository, when there is one. */
@@ -30,6 +39,7 @@ export const projects: Project[] = [
   {
     slug: "genebridge",
     name: "GeneBridge",
+    category: "product",
     url: "https://genebridge-nine.vercel.app/",
     domain: "genebridge-nine.vercel.app",
     status: "live",
@@ -54,6 +64,7 @@ export const projects: Project[] = [
   {
     slug: "filinglens",
     name: "FilingLens",
+    category: "product",
     url: "https://filinglens-two.vercel.app",
     repo: "https://github.com/haybraham360/Filinglens",
     domain: "filinglens-two.vercel.app",
@@ -92,6 +103,7 @@ export const projects: Project[] = [
   {
     slug: "homely",
     name: "Homely",
+    category: "app",
     url: "https://homely-demo.vercel.app",
     repo: "https://github.com/haybraham360/Homely",
     download: {
@@ -105,7 +117,7 @@ export const projects: Project[] = [
     role: "Built it",
     period: "2026",
     summary:
-      "A mobile app for iPhone and Android for finding a short stay in Nigeria by typing what you want, the way you'd text a friend — in English, Pidgin or a mix. Claude turns the sentence into search filters, and a normal database search finds the stays, so the AI can't invent a listing, a price or a free date.",
+      "An iPhone and Android app for finding a short stay in Nigeria by typing what you want, the way you'd text a friend — in English, Pidgin or a mix. Claude turns the sentence into search filters; a normal database search finds the stays, so the AI can't invent a listing or a price.",
     tech: ["reactnative", "expo", "typescript", "supabase", "postgresql", "claude", "jest", "githubactions"],
     details: [
       {
@@ -133,6 +145,7 @@ export const projects: Project[] = [
   {
     slug: "impactlia",
     name: "Impactlia",
+    category: "product",
     url: "https://impactlia.com",
     repo: "https://github.com/haybraham360/Impactlia",
     domain: "impactlia.com",
@@ -161,6 +174,7 @@ export const projects: Project[] = [
   {
     slug: "ledger-eval",
     name: "Ledger-Eval",
+    category: "product",
     url: "https://ledger-eval.vercel.app/",
     repo: "https://github.com/haybraham360/Eval_FinanceSolution",
     domain: "ledger-eval.vercel.app",
@@ -192,6 +206,7 @@ export const projects: Project[] = [
   {
     slug: "wellness-works-counseling",
     name: "Wellness Works Counseling",
+    category: "website",
     url: "https://wellnessworkscounseling.com/",
     domain: "wellnessworkscounseling.com",
     status: "live",
@@ -217,40 +232,44 @@ export const projects: Project[] = [
   {
     slug: "heartwood-eddy",
     name: "Heartwood Eddy",
+    category: "website",
     url: "https://heartwoodeddy.com/",
     domain: "heartwoodeddy.com",
     status: "live",
     role: "Built the website",
     period: "2026",
     summary:
-      "Website for a Pennsylvania trauma-informed consulting and training practice that helps schools, healthcare teams and mission-driven organisations lead well, reduce conflict and keep their staff — with services, approach, speaking and a simple three-step way to get started.",
+      "Website for a Pennsylvania trauma-informed consulting practice that helps schools, healthcare teams and nonprofits lead well, reduce conflict and keep their staff.",
     tech: ["wordpress"],
   },
   {
     slug: "intensive-care-counseling",
     name: "Intensive Care Counseling",
+    category: "website",
     url: "https://intensivecarecounseling.com/",
     domain: "intensivecarecounseling.com",
     status: "live",
     role: "Built the website",
     summary:
-      "Website for a Pennsylvania couples-counselling practice, presenting its approach, team, intensive couples work, free webinars, retreats and blog.",
+      "Website for a Pennsylvania couples-counselling practice: its approach, team, intensives, webinars, retreats and blog.",
     tech: ["wordpress"],
   },
   {
     slug: "lorita-langai",
     name: "Lorita Langai",
+    category: "website",
     url: "https://lorita-langai.lt/",
     domain: "lorita-langai.lt",
     status: "live",
     summary:
-      "Website for a Lithuanian window-repair business that replaces only the glass unit instead of the whole window, with services, process, reviews and quick call or contact options.",
+      "Website for a Lithuanian window-repair business that replaces just the glass unit, not the whole window.",
     tech: [],
     note: "Site is in Lithuanian",
   },
   {
     slug: "the-bravo-burrito",
     name: "The Bravo Burrito",
+    category: "website",
     url: "https://thebravoburrito.com/",
     domain: "thebravoburrito.com",
     status: "live",
