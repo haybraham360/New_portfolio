@@ -1,9 +1,11 @@
 import {
   siAnthropic,
   siDocker,
+  siExpo,
   siFastapi,
   siGithubactions,
   siInternetcomputer,
+  siJest,
   siJavascript,
   siKubernetes,
   siNextdotjs,
@@ -34,6 +36,8 @@ export type TechId =
   | "sql"
   | "react"
   | "nextjs"
+  | "reactnative"
+  | "expo"
   | "tailwind"
   | "streamlit"
   | "nodejs"
@@ -59,6 +63,7 @@ export type TechId =
   | "pytest"
   | "playwright"
   | "vitest"
+  | "jest"
   | "wordpress"
   | "shopify"
   | "internetcomputer";
@@ -72,6 +77,8 @@ export const tech: Record<TechId, Tech> = {
   sql: { label: "SQL" },
   react: { label: "React", icon: siReact },
   nextjs: { label: "Next.js", icon: siNextdotjs },
+  reactnative: { label: "React Native", icon: siReact },
+  expo: { label: "Expo", icon: siExpo },
   tailwind: { label: "Tailwind CSS", icon: siTailwindcss },
   streamlit: { label: "Streamlit", icon: siStreamlit },
   nodejs: { label: "Node.js", icon: siNodedotjs },
@@ -97,6 +104,7 @@ export const tech: Record<TechId, Tech> = {
   pytest: { label: "pytest", icon: siPytest },
   playwright: { label: "Playwright" },
   vitest: { label: "Vitest", icon: siVitest },
+  jest: { label: "Jest", icon: siJest },
   wordpress: { label: "WordPress", icon: siWordpress },
   shopify: { label: "Shopify", icon: siShopify },
   internetcomputer: { label: "Internet Computer", icon: siInternetcomputer },

@@ -9,6 +9,8 @@ export type Project = {
   url?: string;
   /** Public source repository, when there is one. */
   repo?: string;
+  /** Direct app download, e.g. an Android APK. */
+  download?: { href: string; label: string; detail?: string };
   /** Hostname shown on the card, e.g. "impactlia.com"; or a short subtitle when there is no live site. */
   domain: string;
   status: ProjectStatus;
@@ -86,6 +88,47 @@ export const projects: Project[] = [
         ],
       },
     ],
+  },
+  {
+    slug: "homely",
+    name: "Homely",
+    url: "https://homely-demo.vercel.app",
+    repo: "https://github.com/haybraham360/Homely",
+    download: {
+      href: "https://github.com/haybraham360/Homely/releases/download/android-demo-2/homely-demo.apk",
+      label: "Download for Android",
+      detail: "APK, 89 MB",
+    },
+    domain: "homely-demo.vercel.app",
+    status: "live",
+    statusNote: "Demo",
+    role: "Built it",
+    period: "2026",
+    summary:
+      "A mobile app for iPhone and Android for finding a short stay in Nigeria by typing what you want, the way you'd text a friend — in English, Pidgin or a mix. Claude turns the sentence into search filters, and a normal database search finds the stays, so the AI can't invent a listing, a price or a free date.",
+    tech: ["reactnative", "expo", "typescript", "supabase", "postgresql", "claude", "jest", "githubactions"],
+    details: [
+      {
+        heading: "What you can do",
+        items: [
+          "Search in your own words, see what the app understood, and tap any part of the sentence to correct it; results show as a list or on a map.",
+          "See the full price up front, free dates and cancellation rules, then book with the dates held for 15 minutes while you pay.",
+          "Open your trip offline, message the host, and cancel with the exact refund shown before you confirm.",
+          "Hosts see their bookings and earnings and can block dates.",
+        ],
+      },
+      {
+        heading: "How it works",
+        items: [
+          "If Claude is off or too slow, a simpler built-in reader takes over, so search keeps working.",
+          "The database refuses overlapping bookings, even when two people tap at the same moment.",
+          "A booking is confirmed only after the server checks with the payment provider (Paystack) and the amount matches; refunds are sent exactly once.",
+          "Money is kept in whole kobo and calculated in the database, never in the app.",
+          "The exact address and host's phone number appear only after payment, and over 1,500 automated tests run on every change.",
+        ],
+      },
+    ],
+    note: "Portfolio demo with 26 sample stays and pretend payments. Tap \u201cTry it as a guest\u201d to look around. The Android app is a test build, not in the Play Store, so Android will ask you to allow the install (Android 7 or newer).",
   },
   {
     slug: "impactlia",

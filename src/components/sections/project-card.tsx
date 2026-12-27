@@ -1,5 +1,5 @@
 import { ExternalLink } from "@/components/ui/external-link";
-import { ArrowUpRight, ChevronDown, GitHubIcon } from "@/components/ui/icons";
+import { ArrowUpRight, ChevronDown, Download, GitHubIcon } from "@/components/ui/icons";
 import { TechPill } from "@/components/ui/tech-pill";
 import type { Project, ProjectStatus } from "@/content/projects";
 import { cn } from "@/lib/cn";
@@ -41,7 +41,7 @@ export function ProjectCard({
   index?: number;
   featured?: boolean;
 }) {
-  const { name, url, repo, domain, status, statusNote, role, period, summary, tech, details, note } = project;
+  const { name, url, repo, download, domain, status, statusNote, role, period, summary, tech, details, note } = project;
 
   return (
     <article
@@ -136,7 +136,7 @@ export function ProjectCard({
         )}
       </div>
 
-      {(url || repo) && (
+      {(url || repo || download) && (
         <div className="mt-6 flex flex-wrap items-center gap-3">
           {url && (
             <ExternalLink
@@ -149,6 +149,18 @@ export function ProjectCard({
                 className="transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
               />
             </ExternalLink>
+          )}
+          {download && (
+            <a
+              href={download.href}
+              download
+              className="brut-sm brut-press inline-flex h-11 items-center gap-1.5 bg-card-mint px-4 text-sm font-bold text-fg"
+            >
+              <Download size={15} />
+              {download.label}
+              <span className="sr-only">: {name}</span>
+              {download.detail && <span className="font-normal opacity-70">· {download.detail}</span>}
+            </a>
           )}
           {repo && (
             <ExternalLink
