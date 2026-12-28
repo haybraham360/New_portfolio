@@ -13,7 +13,7 @@ function HeroCard() {
       <h2 id="hero-card-title" className="font-display text-2xl text-fg">
         The workshop
       </h2>
-      <p className="mt-2 text-fg-muted">{projects.length} things I&rsquo;ve built: AI tools, a mobile app and client sites.</p>
+      <p className="mt-2 text-fg-muted">{projects.length} of the {profile.projectsShipped}+ things I&rsquo;ve built: AI tools, a mobile app and client sites.</p>
       <ol className="mt-5 grid grid-cols-4 gap-2.5">
         {featured.map((p, i) => (
           <li key={p.slug}>

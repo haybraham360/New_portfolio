@@ -1,7 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ExternalLink } from "@/components/ui/external-link";
 import { ArrowUpRight, ChevronDown, Download, GitHubIcon } from "@/components/ui/icons";
 import { TechPill } from "@/components/ui/tech-pill";
+import { caseStudies } from "@/content/case-studies";
 import type { Project, ProjectStatus } from "@/content/projects";
 import { cn } from "@/lib/cn";
 
@@ -32,7 +34,7 @@ function initials(name: string) {
 }
 
 /** The project's screenshot, in a small retro browser window (or as is, for app screens). Links to the live site. */
-function Shot({ project, sizes }: { project: Project; sizes: string }) {
+export function Shot({ project, sizes, className }: { project: Project; sizes: string; className?: string }) {
   const { image, url, domain } = project;
   if (!image) return null;
   const picture = (
@@ -65,11 +67,11 @@ function Shot({ project, sizes }: { project: Project; sizes: string }) {
     );
   return url ? (
     // The card's own "View live site" button is the accessible link; this one is a mouse shortcut.
-    <a href={url} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" className="group/shot mb-5 block">
+    <a href={url} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" className={cn("group/shot mb-5 block", className)}>
       {body}
     </a>
   ) : (
-    <div className="mb-5">{body}</div>
+    <div className={cn("mb-5", className)}>{body}</div>
   );
 }
 
@@ -88,6 +90,8 @@ export function ProjectCard({
   compact?: boolean;
 }) {
   const { name, url, repo, download, domain, status, statusNote, role, period, summary, tech, details, note } = project;
+
+  const hasStudy = caseStudies.some((c) => c.slug === project.slug);
 
   return (
     <article
@@ -197,8 +201,17 @@ export function ProjectCard({
         )}
       </div>
 
-      {(url || repo || download) && (
+      {(url || repo || download || hasStudy) && (
         <div className="mt-6 flex flex-wrap items-center gap-3">
+          {hasStudy && (
+            <Link
+              href={`/projects/${project.slug}`}
+              className="brut-sm brut-press inline-flex h-11 items-center gap-1.5 bg-card-yellow px-4 text-sm font-bold text-fg"
+            >
+              Read the case study<span className="sr-only">: {name}</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          )}
           {url && (
             <ExternalLink
               href={url}

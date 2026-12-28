@@ -42,7 +42,7 @@ export function NavLinks() {
         {navSections.map(({ id, label }) => (
           <li key={id}>
             <a
-              href={`#${id}`}
+              href={`/#${id}`}
               aria-current={active === id ? "true" : undefined}
               className="relative inline-flex h-11 items-center px-3 text-base font-bold text-fg transition-colors hover:text-accent"
             >
@@ -108,7 +108,7 @@ export function MobileMenu() {
           {navSections.map(({ id, label }) => (
             <li key={id}>
               <a
-                href={`#${id}`}
+                href={`/#${id}`}
                 onClick={() => setOpen(false)}
                 className="flex h-12 items-center px-3 font-display text-lg text-fg transition-colors hover:bg-card-yellow"
               >

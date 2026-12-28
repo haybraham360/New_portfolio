@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { Close } from "@/components/ui/icons";
 import { profile } from "@/content/profile";
@@ -51,14 +52,16 @@ function flashKeyHint(key: string) {
   });
 }
 
-export function jumpToSection(id: string) {
+/** Scrolls to a home-page section. Returns false when this page doesn't have it (a project page). */
+export function jumpToSection(id: string): boolean {
   const section = document.getElementById(id);
-  if (!section) return;
+  if (!section) return false;
   section.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
   // Move focus too, so keyboard and screen-reader users continue from the new position.
   section.setAttribute("tabindex", "-1");
   section.focus({ preventScroll: true });
   history.replaceState(null, "", `#${id}`);
+  return true;
 }
 
 /**
@@ -66,6 +69,7 @@ export function jumpToSection(id: string) {
  * or when a modifier is held, and can be switched off from the help panel (WCAG 2.1.4).
  */
 export function KeyboardShortcuts() {
+  const router = useRouter();
   const notify = useToast();
   const copyEmail = useCopyEmail();
   const [helpOpen, setHelpOpen] = useState(false);
@@ -106,8 +110,8 @@ export function KeyboardShortcuts() {
 
       const key = e.key.toLowerCase();
       const actions: Record<string, () => void> = {
-        p: () => jumpToSection("projects"),
-        c: () => jumpToSection("contact"),
+        p: () => void (jumpToSection("projects") || router.push("/#projects")),
+        c: () => void (jumpToSection("contact") || router.push("/#contact")),
         r: () => void window.open(profile.resume, "_blank", "noopener"),
         e: () => void copyEmail(),
         t: () => setTheme(getTheme() === "dark" ? "light" : "dark"),
@@ -124,7 +128,7 @@ export function KeyboardShortcuts() {
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [disabled, helpOpen, copyEmail, announceDiscovery]);
+  }, [disabled, helpOpen, copyEmail, announceDiscovery, router]);
 
   if (!helpOpen) return null;
 

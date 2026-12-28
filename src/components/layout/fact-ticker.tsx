@@ -1,9 +1,9 @@
-import { projects } from "@/content/projects";
+import { profile } from "@/content/profile";
 
 /** Fun-fact marquee under the header. Everything here restates facts from elsewhere on the page. */
 const facts = [
   "I grade LLM answers with code, not with another model",
-  `${projects.length} projects live or in progress`,
+  `${profile.projectsShipped}+ projects shipped`,
   "3+ years shipping production web apps",
   "Founder of Impactlia",
   "BEng in Computer Engineering",

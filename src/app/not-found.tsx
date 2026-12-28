@@ -8,7 +8,7 @@ export default function NotFound() {
         This page doesn&rsquo;t exist.
       </h1>
       <p className="mt-5 max-w-prose text-lead text-fg-muted italic">
-        Everything lives on a single page — head back to see the projects.
+        Head back to the homepage to see the projects.
       </p>
       <Link
         href="/"

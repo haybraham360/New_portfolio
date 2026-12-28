@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ThemeToggle } from "@/components/interactive/theme-toggle";
 import { FileText } from "@/components/ui/icons";
 import { profile } from "@/content/profile";
@@ -7,7 +8,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b-3 border-ink bg-bg">
       <div className="mx-auto flex h-(--header-h) max-w-page items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <a href="#top" className="group -mx-1 inline-flex items-center gap-3 px-1 py-1 text-fg">
+        <Link href="/#top" className="group -mx-1 inline-flex items-center gap-3 px-1 py-1 text-fg">
           <span
             aria-hidden="true"
             className="inline-flex size-11 items-center justify-center rounded-full border-3 border-ink bg-[#b9e0f7] font-display text-base text-[#141414] transition-transform group-hover:-rotate-12"
@@ -26,7 +27,7 @@ export function SiteHeader() {
             </svg>
             <span className="sr-only"> — back to top</span>
           </span>
-        </a>
+        </Link>
 
         <div className="flex items-center gap-1.5">
           <NavLinks />
