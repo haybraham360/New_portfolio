@@ -84,7 +84,7 @@ export function HomelyDemo() {
         ))}
       </div>
 
-      <div className="mt-7 grid gap-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+      <div className="mt-7 grid grid-cols-[minmax(0,1fr)] gap-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div>
           <h3 className="text-label font-bold text-fg-subtle uppercase">What Homely understood</h3>
           <p className="mt-2 text-xl leading-[1.9] text-fg" aria-hidden={!understood}>

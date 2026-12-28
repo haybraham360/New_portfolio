@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     title,
     description: profile.description,
   },
-  twitter: { card: "summary", title, description: profile.description },
+  twitter: { card: "summary_large_image", title, description: profile.description },
 };
 
 export const viewport: Viewport = {
