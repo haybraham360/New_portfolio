@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ExternalLink } from "@/components/ui/external-link";
 import { ArrowUpRight, ChevronDown, Download, GitHubIcon } from "@/components/ui/icons";
 import { TechPill } from "@/components/ui/tech-pill";
@@ -30,6 +31,48 @@ function initials(name: string) {
     .join("");
 }
 
+/** The project's screenshot, in a small retro browser window (or as is, for app screens). Links to the live site. */
+function Shot({ project, sizes }: { project: Project; sizes: string }) {
+  const { image, url, domain } = project;
+  if (!image) return null;
+  const picture = (
+    <Image
+      src={image.src}
+      alt={image.alt}
+      sizes={sizes}
+      placeholder="blur"
+      className={cn(
+        "transition-transform duration-500 ease-out-soft",
+        image.frame === "browser"
+          ? "h-full w-full object-cover object-top group-hover/shot:scale-[1.03]"
+          : "mx-auto h-auto max-h-[26rem] w-auto max-w-full",
+      )}
+    />
+  );
+  const body =
+    image.frame === "browser" ? (
+      <div className="overflow-hidden border-2 border-ink bg-surface">
+        <div aria-hidden="true" className="flex h-7 items-center gap-1.5 border-b-2 border-ink bg-surface-muted px-2.5">
+          <span className="size-2.5 rounded-full border-[1.5px] border-ink bg-[#f8d3e4]" />
+          <span className="size-2.5 rounded-full border-[1.5px] border-ink bg-[#f6c445]" />
+          <span className="size-2.5 rounded-full border-[1.5px] border-ink bg-[#c8f0d4]" />
+          <span className="ml-2 truncate font-mono text-[0.6875rem] text-fg-subtle">{domain}</span>
+        </div>
+        <div className="aspect-[16/10] overflow-hidden">{picture}</div>
+      </div>
+    ) : (
+      <div className="overflow-hidden border-2 border-ink bg-[#eef2f8]">{picture}</div>
+    );
+  return url ? (
+    // The card's own "View live site" button is the accessible link; this one is a mouse shortcut.
+    <a href={url} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" className="group/shot mb-5 block">
+      {body}
+    </a>
+  ) : (
+    <div className="mb-5">{body}</div>
+  );
+}
+
 const markColors = ["bg-[#b9e0f7]", "bg-[#f6c445]", "bg-[#f8d3e4]", "bg-[#c8f0d4]"];
 
 export function ProjectCard({
@@ -55,6 +98,16 @@ export function ProjectCard({
         featured ? "bg-card-sky md:col-span-2" : "bg-surface",
       )}
     >
+      <Shot
+        project={project}
+        sizes={
+          featured
+            ? "(min-width: 768px) 900px, 100vw"
+            : compact
+              ? "(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+              : "(min-width: 768px) 50vw, 100vw"
+        }
+      />
       <div className="flex flex-wrap items-start gap-x-3 gap-y-3">
         <span
           aria-hidden="true"

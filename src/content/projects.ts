@@ -1,3 +1,14 @@
+import type { StaticImageData } from "next/image";
+import imgGenebridge from "@/assets/projects/genebridge.jpg";
+import imgFilinglens from "@/assets/projects/filinglens.jpg";
+import imgHomely from "@/assets/projects/homely.png";
+import imgImpactlia from "@/assets/projects/impactlia.jpg";
+import imgLedgerEval from "@/assets/projects/ledger-eval.jpg";
+import imgWellnessWorksCounseling from "@/assets/projects/wellness-works-counseling.jpg";
+import imgHeartwoodEddy from "@/assets/projects/heartwood-eddy.jpg";
+import imgIntensiveCareCounseling from "@/assets/projects/intensive-care-counseling.jpg";
+import imgLoritaLangai from "@/assets/projects/lorita-langai.jpg";
+import imgTheBravoBurrito from "@/assets/projects/the-bravo-burrito.jpg";
 import type { TechId } from "@/lib/tech";
 
 export type ProjectStatus = "in-progress" | "early-access" | "live";
@@ -14,6 +25,8 @@ export type Project = {
   slug: string;
   name: string;
   category: ProjectCategory;
+  /** Screenshot of the project. "browser" draws a browser window around it; "plain" shows it as is. */
+  image?: { src: StaticImageData; alt: string; frame: "browser" | "plain" };
   /** Live site, when there is one. */
   url?: string;
   /** Public source repository, when there is one. */
@@ -38,6 +51,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "genebridge",
+    image: { src: imgGenebridge, alt: "GeneBridge home page: “Understand your genetic risks. Make informed reproductive decisions.”", frame: "browser" },
     name: "GeneBridge",
     category: "product",
     url: "https://genebridge-nine.vercel.app/",
@@ -63,6 +77,7 @@ export const projects: Project[] = [
   },
   {
     slug: "filinglens",
+    image: { src: imgFilinglens, alt: "FilingLens home page: “Ask a company anything. Get the receipt.” beside an example answer with its highlighted source", frame: "browser" },
     name: "FilingLens",
     category: "product",
     url: "https://filinglens-two.vercel.app",
@@ -102,6 +117,7 @@ export const projects: Project[] = [
   },
   {
     slug: "homely",
+    image: { src: imgHomely, alt: "Three Homely screens: the home screen, results for a two-bedroom in Lekki with a pool and 24-hour power, and a stay’s page with its total price", frame: "plain" },
     name: "Homely",
     category: "app",
     url: "https://homely-demo.vercel.app",
@@ -144,6 +160,7 @@ export const projects: Project[] = [
   },
   {
     slug: "impactlia",
+    image: { src: imgImpactlia, alt: "Impactlia home page: “Know what your code changes could affect.” above a dependency map and impact report", frame: "browser" },
     name: "Impactlia",
     category: "product",
     url: "https://impactlia.com",
@@ -173,6 +190,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ledger-eval",
+    image: { src: imgLedgerEval, alt: "Ledger-Eval home page: “Can AI be trusted with your money?” with the test in numbers", frame: "browser" },
     name: "Ledger-Eval",
     category: "product",
     url: "https://ledger-eval.vercel.app/",
@@ -205,6 +223,7 @@ export const projects: Project[] = [
   },
   {
     slug: "wellness-works-counseling",
+    image: { src: imgWellnessWorksCounseling, alt: "Wellness Works Counseling home page with a family outdoors and a “Get matched to a therapist” button", frame: "browser" },
     name: "Wellness Works Counseling",
     category: "website",
     url: "https://wellnessworkscounseling.com/",
@@ -231,6 +250,7 @@ export const projects: Project[] = [
   },
   {
     slug: "heartwood-eddy",
+    image: { src: imgHeartwoodEddy, alt: "Heartwood Eddy home page: “Steady teams. Healthy workplaces.” over a wood-grain background", frame: "browser" },
     name: "Heartwood Eddy",
     category: "website",
     url: "https://heartwoodeddy.com/",
@@ -244,6 +264,7 @@ export const projects: Project[] = [
   },
   {
     slug: "intensive-care-counseling",
+    image: { src: imgIntensiveCareCounseling, alt: "Intensive Care Counseling home page: “When relationship stress starts affecting everything else”", frame: "browser" },
     name: "Intensive Care Counseling",
     category: "website",
     url: "https://intensivecarecounseling.com/",
@@ -256,6 +277,7 @@ export const projects: Project[] = [
   },
   {
     slug: "lorita-langai",
+    image: { src: imgLoritaLangai, alt: "Lorita Langai home page in Lithuanian, with a before-and-after photo of a cracked window", frame: "browser" },
     name: "Lorita Langai",
     category: "website",
     url: "https://lorita-langai.lt/",
@@ -268,6 +290,7 @@ export const projects: Project[] = [
   },
   {
     slug: "the-bravo-burrito",
+    image: { src: imgTheBravoBurrito, alt: "The Bravo Burrito home page, introducing its Tex-Mex food", frame: "browser" },
     name: "The Bravo Burrito",
     category: "website",
     url: "https://thebravoburrito.com/",
