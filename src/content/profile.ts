@@ -12,7 +12,7 @@ export const profile = {
   /** Everything shipped, including work not shown on this site. Shown as "60+". */
   projectsShipped: 60,
   description:
-    "Abraham Adewole is an AI and software engineer building and evaluating LLM-powered applications — RAG, tool-calling agents and code-graded evals — on top of 3+ years shipping production web apps in TypeScript, Next.js and Python.",
+    "Abraham Adewole is an AI and software engineer building and evaluating LLM-powered applications — RAG, tool-calling agents and code-graded evals — on top of 4 years shipping production web apps in TypeScript, Next.js and Python.",
 } as const;
 
 export const navSections = [

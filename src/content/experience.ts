@@ -9,6 +9,19 @@ export type Role = {
 /** Software and product roles, newest first. Source: résumé. */
 export const experience: Role[] = [
   {
+    org: "Optics Framework (open source)",
+    title: "Open-Source Contributor",
+    period: "Dec 2026 – Present",
+    location: "Python test automation for mobile, web, TV and desktop apps",
+    highlights: [
+      "Merged 10 pull requests, ranking among the project's top 20 contributors by commits.",
+      "Fixed silent false passes: duplicate test cases, modules, elements and keys in YAML and JSON project files now stop the run with a clear error, where tests were previously skipped and the run still passed.",
+      "Restored SDK and runner parity by adding 3 missing keyword methods and the parameters others dropped, plus a parity test that caught 15 mismatched keywords.",
+      "Fixed JUnit reports that went missing from CI when a log or error held characters XML cannot store, while keeping secrets masked.",
+      "Corrected element checks to try every fallback locator, and wrote pytest regression tests alongside the fixes.",
+    ],
+  },
+  {
     org: "Impactlia",
     title: "Founder & Lead Engineer",
     period: "Oct 2026 – Present",

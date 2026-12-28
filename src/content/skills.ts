@@ -5,9 +5,10 @@ export const skillGroups: { label: string; tech: TechId[] }[] = [
   { label: "AI & LLM engineering", tech: ["claude", "openai", "rag", "pgvector", "agents", "mcp", "evals"] },
   { label: "Languages", tech: ["python", "typescript", "javascript", "sql"] },
   { label: "Backend & data", tech: ["fastapi", "nodejs", "rest", "postgresql", "supabase"] },
-  { label: "Frontend", tech: ["react", "nextjs", "tailwind", "streamlit"] },
+  { label: "Frontend & mobile", tech: ["react", "nextjs", "reactnative", "expo", "tailwind", "streamlit"] },
   { label: "Machine learning", tech: ["tensorflow", "scikitlearn", "pandas", "numpy"] },
-  { label: "DevOps & testing", tech: ["docker", "kubernetes", "githubactions", "vercel", "pytest"] },
+  { label: "Testing", tech: ["pytest", "jest", "vitest", "playwright"] },
+  { label: "DevOps & cloud", tech: ["docker", "kubernetes", "githubactions", "vercel"] },
   { label: "Platforms", tech: ["wordpress", "shopify", "internetcomputer"] },
 ];
 

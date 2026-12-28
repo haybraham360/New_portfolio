@@ -4,7 +4,8 @@ import { profile } from "@/content/profile";
 const facts = [
   "I grade LLM answers with code, not with another model",
   `${profile.projectsShipped}+ projects shipped`,
-  "3+ years shipping production web apps",
+  "4 years shipping production web apps",
+  "Open-source contributor to Optics Framework",
   "Founder of Impactlia",
   "BEng in Computer Engineering",
   "Studying an MS in Financial Engineering",

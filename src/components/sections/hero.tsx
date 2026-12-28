@@ -57,7 +57,7 @@ export function Hero() {
         <p data-type="lead" className="text-xl font-semibold text-fg">I build and evaluate LLM-powered applications — and the production software around them.</p>
         <p data-type="body">
           Mostly <InlineTechChip id="python" /> and <InlineTechChip id="typescript" />: RAG, tool-calling agents and
-          code-graded evals, shipped with Docker and Kubernetes on top of 3+ years of Next.js and Node.js work.
+          code-graded evals, shipped with Docker and Kubernetes on top of 4 years of Next.js and Node.js work.
         </p>
         <p data-type="body">I&rsquo;m also the founder of Impactlia, a tool that shows what a code change could affect.</p>
       </div>
