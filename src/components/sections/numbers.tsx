@@ -9,7 +9,7 @@ const tilt = ["-rotate-1", "rotate-1", "-rotate-[0.5deg]", "rotate-[0.5deg]"];
 export function Numbers() {
   return (
     <section aria-label="By the numbers" className="pb-6">
-      <ul className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-5">
         {stats.map((stat, i) => {
           const project = stat.project ? projects.find((p) => p.slug === stat.project) : undefined;
           const body = (
@@ -31,7 +31,7 @@ export function Numbers() {
             tilt[i % tilt.length],
           );
           return (
-            <li key={stat.label}>
+            <li key={stat.label} className={cn(stats.length % 2 === 1 && i === stats.length - 1 && "col-span-2 lg:col-span-1")}>
               {project ? (
                 <a href={`#${project.slug}-title`} className={cn(className, "brut-press hover:rotate-0")}>
                   {body}
