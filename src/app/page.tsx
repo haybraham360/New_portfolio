@@ -7,14 +7,14 @@ import { Hero } from "@/components/sections/hero";
 import { Numbers } from "@/components/sections/numbers";
 import { Projects } from "@/components/sections/projects";
 import { Skills } from "@/components/sections/skills";
-import { TryHomely } from "@/components/sections/try-homely";
+import { TryApps } from "@/components/sections/try-apps";
 
 export default function Home() {
   return (
     <>
       <Hero />
       <Numbers />
-      <TryHomely />
+      <TryApps />
       <Projects />
       <About />
       <Skills />

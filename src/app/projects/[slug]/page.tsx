@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { ChakamDemo } from "@/components/interactive/chakam-demo";
 import { HomelyDemo } from "@/components/interactive/homely-demo";
 import { Shot } from "@/components/sections/project-card";
 import { ExternalLink } from "@/components/ui/external-link";
@@ -178,6 +179,16 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           intro="A small version of Homely's own rule-based reader, running in your browser over the app's real sample stays."
         >
           <HomelyDemo />
+        </Block>
+      )}
+
+      {study.demo === "chakam" && (
+        <Block
+          id="try"
+          title="Try a sale"
+          intro="Start a sale on the counter phone, then play the customer. Chakam's own matching and ledger rules run in your browser, with pretend money."
+        >
+          <ChakamDemo />
         </Block>
       )}
 

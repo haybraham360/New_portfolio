@@ -18,8 +18,8 @@ export type CaseStudy = {
   decisions: { choice: string; why: string; insteadOf: string }[];
   /** Honest limits and what comes next. */
   next: { heading: string; items: string[] };
-  /** Show the in-browser Homely search demo on this page. */
-  demo?: "homely";
+  /** Show an in-browser demo on this page. */
+  demo?: "homely" | "chakam";
   /** Links to the project's own write-ups. */
   docs: { label: string; href: string }[];
 };
@@ -185,6 +185,7 @@ export const caseStudies: CaseStudy[] = [
         "To grow past one server, live updates would need to be shared between servers, and the busiest ledger account would be split into several.",
       ],
     },
+    demo: "chakam",
     docs: [
       { label: "README", href: "https://github.com/haybraham360/Chakam#readme" },
       { label: "The ledger", href: "https://github.com/haybraham360/Chakam/blob/main/apps/api/src/ledger/postTransaction.ts" },
