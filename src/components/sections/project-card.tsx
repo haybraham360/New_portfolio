@@ -63,7 +63,7 @@ export function Shot({ project, sizes, className }: { project: Project; sizes: s
         <div className="aspect-[16/10] overflow-hidden">{picture}</div>
       </div>
     ) : (
-      <div className="overflow-hidden border-2 border-ink bg-[#eef2f8]">{picture}</div>
+      <div className="overflow-hidden border-2 border-ink bg-[#eef2f8]" style={image.background ? { backgroundColor: image.background } : undefined}>{picture}</div>
     );
   return url ? (
     // The card's own "View live site" button is the accessible link; this one is a mouse shortcut.

@@ -2,6 +2,7 @@ import type { StaticImageData } from "next/image";
 import imgGenebridge from "@/assets/projects/genebridge.jpg";
 import imgFilinglens from "@/assets/projects/filinglens.jpg";
 import imgHomely from "@/assets/projects/homely.png";
+import imgChakam from "@/assets/projects/chakam.jpg";
 import imgImpactlia from "@/assets/projects/impactlia.jpg";
 import imgLedgerEval from "@/assets/projects/ledger-eval.jpg";
 import imgWellnessWorksCounseling from "@/assets/projects/wellness-works-counseling.jpg";
@@ -26,7 +27,7 @@ export type Project = {
   name: string;
   category: ProjectCategory;
   /** Screenshot of the project. "browser" draws a browser window around it; "plain" shows it as is. */
-  image?: { src: StaticImageData; alt: string; frame: "browser" | "plain" };
+  image?: { src: StaticImageData; alt: string; frame: "browser" | "plain"; /** Background behind a "plain" image, to match its edges. */ background?: string };
   /** Live site, when there is one. */
   url?: string;
   /** Public source repository, when there is one. */
@@ -157,6 +158,49 @@ export const projects: Project[] = [
       },
     ],
     note: "Portfolio demo with 26 sample stays and pretend payments. Tap \u201cTry it as a guest\u201d to look around. The Android app is a test build, not in the Play Store, so Android will ask you to allow the install (Android 7 or newer).",
+  },
+  {
+    slug: "chakam",
+    image: { src: imgChakam, alt: "Four Chakam screens: pick who you are, the staff wait for ₦5,000 on a yellow screen, the screen turns green with “Paid”, and the owner’s home shows it too", frame: "plain", background: "#ffd02e" },
+    name: "Chakam",
+    category: "app",
+    url: "https://chakam-demo.vercel.app",
+    repo: "https://github.com/haybraham360/Chakam",
+    download: {
+      href: "https://github.com/haybraham360/Chakam/releases/download/android-demo-1/chakam-demo.apk",
+      label: "Download for Android",
+      detail: "APK, 118 MB",
+    },
+    domain: "chakam-demo.vercel.app",
+    status: "live",
+    statusNote: "Demo",
+    role: "Built it",
+    period: "2026",
+    summary:
+      "An Android and web app that tells the person at a Nigerian shop's counter when a bank transfer has really landed. The screen stays yellow until the money arrives, then turns green on every phone in the shop, so nobody hands over goods on the strength of a fake screenshot.",
+    tech: ["reactnative", "expo", "typescript", "nodejs", "fastify", "postgresql", "docker", "vitest", "githubactions"],
+    details: [
+      {
+        heading: "What you can do",
+        items: [
+          "Staff type the amount and show the shop's account number; the screen turns green the moment the money lands, and the owner sees it too.",
+          "Handle part payments, and choose the right sale when two customers pay the same amount.",
+          "Owners withdraw to their bank, add staff and see a daily report; staff can sell but never see the balance.",
+          "On bad internet it shows the last payments it saw, and says so.",
+        ],
+      },
+      {
+        heading: "How it works",
+        items: [
+          "A double-entry ledger where every movement of money adds up to zero; the database refuses any edit or any entry that doesn't balance.",
+          "Every request that moves money carries a key, so a retry on a dropped connection never pays twice.",
+          "Payment webhooks are saved first and processed by a background job in one transaction, and a nightly check finds any payment that went missing.",
+          "A withdrawal with no answer from the bank is never guessed at: it waits, asks again, and is flagged for a person after a day.",
+          "521 automated tests, most against a real PostgreSQL database, plus 4 tests that use the app on a virtual Android phone.",
+        ],
+      },
+    ],
+    note: "Portfolio demo with pretend money: no sign-up, card or real phone number. Tap \u201cSet up my shop\u201d, then \u201cBe the staff\u201d or \u201cBe the shop owner\u201d; the PIN is 2580. The Android app is not in the Play Store, so Android will ask you to allow the install (Android 7 or newer).",
   },
   {
     slug: "impactlia",

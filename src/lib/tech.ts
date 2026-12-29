@@ -3,6 +3,7 @@ import {
   siDocker,
   siExpo,
   siFastapi,
+  siFastify,
   siGithubactions,
   siInternetcomputer,
   siJest,
@@ -42,6 +43,7 @@ export type TechId =
   | "streamlit"
   | "nodejs"
   | "fastapi"
+  | "fastify"
   | "rest"
   | "postgresql"
   | "pgvector"
@@ -83,6 +85,7 @@ export const tech: Record<TechId, Tech> = {
   streamlit: { label: "Streamlit", icon: siStreamlit },
   nodejs: { label: "Node.js", icon: siNodedotjs },
   fastapi: { label: "FastAPI", icon: siFastapi },
+  fastify: { label: "Fastify", icon: siFastify },
   rest: { label: "REST APIs" },
   postgresql: { label: "PostgreSQL", icon: siPostgresql },
   pgvector: { label: "pgvector" },

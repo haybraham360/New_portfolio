@@ -110,6 +110,90 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
+    slug: "chakam",
+    tagline: "Has the money really landed? Chakam tells the counter, in seconds.",
+    intro:
+      "In a small Nigerian shop, the bank alert goes to the owner's phone, not to the person at the counter. Chakam gives the shop its own account number for customers to pay into. The counter screen stays yellow until a transfer really lands, then turns green on every phone in the shop, including the owner's, wherever they are.",
+    facts: [
+      { label: "Role", value: "Designed and built it, end to end" },
+      { label: "Year", value: "2026" },
+      { label: "Platforms", value: "Android and web (iPhone in the browser)" },
+      { label: "Hosting", value: "App on Vercel; API and database on Railway" },
+    ],
+    stats: [
+      { value: "521", label: "automated tests, most on a real PostgreSQL" },
+      { value: "4", label: "tests that use the app on a virtual Android phone" },
+      { value: "3", label: "places a repeated payment is stopped" },
+      { value: "₦0", label: "what every ledger entry must add up to" },
+    ],
+    problem: {
+      heading: "The problem",
+      body: [
+        "A customer buys rice and says, “I've sent the ₦5,000.” Has it arrived? The bank alert goes to the owner, who is at home. The sales girl at the counter can't see it, so she calls the owner, or trusts a screenshot that could be fake, while the queue grows.",
+        "Fixing that means software that holds money for other people, where a dropped connection, a repeated message or a silent bank can each pay someone twice or lose a payment. It has to be right every time, not most of the time.",
+      ],
+    },
+    flows: [
+      {
+        heading: "A sale at the counter",
+        intro: "Staff never see how much money the shop has. Only the owner can see that, or take money out.",
+        steps: [
+          { title: "Type the amount", body: "The sales girl types ₦5,000 and shows the customer the shop's account number." },
+          { title: "The screen is yellow", body: "“No money yet. Don't hand over the goods.”" },
+          { title: "The customer pays", body: "From any bank or app, into the shop's own account number." },
+          { title: "The screen turns green", body: "“Paid. You can hand over the goods.” A receipt can be shared." },
+          { title: "The owner sees it too", body: "On their own phone, wherever they are, along with the day's total." },
+        ],
+      },
+      {
+        heading: "What happens to a ₦5,000 transfer",
+        intro: "The server decides what is true, not the phone.",
+        steps: [
+          { title: "A signed webhook arrives", body: "The API checks the signature against the exact bytes, saves the message and answers at once." },
+          { title: "A background job picks it up", body: "If the server dies halfway, the message is still saved, and a check every minute finishes it." },
+          { title: "One database transaction", body: "The payment is saved, matched to a sale and posted to the ledger: all of it happens, or none of it." },
+          { title: "Then the phones are told", body: "Only after that has committed does a live update go out over a WebSocket." },
+          { title: "The screen turns green", body: "Each phone asks the API what is true, and shows it." },
+        ],
+      },
+    ],
+    guarantees: {
+      heading: "What makes it trustworthy",
+      items: [
+        { title: "The books can't be rubbed out", body: "Database triggers refuse any change to a ledger entry and any transaction that doesn't balance, and the API's database user can't alter those tables." },
+        { title: "Asking twice does it once", body: "Every request that moves money carries a key. A retry after a dropped connection gets the first answer, never a second payment." },
+        { title: "A payment is counted once", body: "The webhook, the payment and the ledger transaction each have a reference that can only be used once." },
+        { title: "No answer is not a “no”", body: "A withdrawal is saved before the bank is called. With no answer it waits and asks again, and is flagged for a person after a day." },
+        { title: "Missing payments are found", body: "Every night a job compares the provider's list with ours, and the admin page can recover anything that went missing." },
+        { title: "Made for bad internet", body: "The app shows the last payments it saw and says so, and money is always a whole number of kobo." },
+      ],
+    },
+    decisions: [
+      { choice: "A double-entry ledger", why: "Every movement adds up to zero, and a saved balance can always be checked against the entries", insteadOf: "A balance column" },
+      { choice: "An idempotency key on every money request", why: "The phone can't know if a request worked when the internet drops, so retrying must be safe", insteadOf: "Hoping requests aren't repeated" },
+      { choice: "Save the webhook first, process it later", why: "Webhooks arrive twice, late, out of order or never; nothing is lost if the server dies", insteadOf: "Doing all the work inside the webhook" },
+      { choice: "Ask the bank again, never guess", why: "Giving money back after a timeout could pay it twice", insteadOf: "Treating a timeout as a failure" },
+      { choice: "Match by amount, and ask when unsure", why: "The sender's name proves nothing; a wrong guess hands goods to someone who hasn't paid", insteadOf: "Guessing the sale" },
+      { choice: "Background jobs in PostgreSQL (pg-boss)", why: "Jobs live in the same database as the money, with no extra service to run", insteadOf: "A separate queue service" },
+    ],
+    next: {
+      heading: "Limits and next steps",
+      items: [
+        "All the money is pretend. A simulator stands in for the payment provider: it creates account numbers, sends signed webhooks, and pays out, fails, reverses or goes silent.",
+        "Only three made-up BVNs are accepted for identity checks, so nobody can enter a real one, and no text messages are sent.",
+        "Real use would need a licence or a licensed partner first, then a real payment provider and identity service behind the same interfaces the simulator uses.",
+        "To grow past one server, live updates would need to be shared between servers, and the busiest ledger account would be split into several.",
+      ],
+    },
+    docs: [
+      { label: "README", href: "https://github.com/haybraham360/Chakam#readme" },
+      { label: "The ledger", href: "https://github.com/haybraham360/Chakam/blob/main/apps/api/src/ledger/postTransaction.ts" },
+      { label: "Idempotency keys", href: "https://github.com/haybraham360/Chakam/blob/main/apps/api/src/db/idempotency.ts" },
+      { label: "Webhooks", href: "https://github.com/haybraham360/Chakam/blob/main/apps/api/src/modules/payments/webhooks.ts" },
+      { label: "Withdrawals", href: "https://github.com/haybraham360/Chakam/blob/main/apps/api/src/modules/withdrawals/payouts.ts" },
+    ],
+  },
+  {
     slug: "filinglens",
     tagline: "Ask a company anything. Get the receipt.",
     intro:
